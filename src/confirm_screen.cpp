@@ -13,20 +13,27 @@ namespace ui {
         switch (event) {
             case InputEvent::Up:
             case InputEvent::Down:
-            case InputEvent::Left:
-            case InputEvent::Right:
                 selectedYes_ = !selectedYes_;
+                markDirty();
+                return true;
+
+            // The buttons sit side by side (Ano left, Ne right): the left keys select Ano, the right key Ne.
+            // The remote's "<" key is Back, so Back selects Ano instead of closing the dialog (bench 2026-11-25);
+            // only Enter answers. Right always lands on Ne, which callers use to preselect Ne.
+            case InputEvent::Back:
+            case InputEvent::Left:
+                selectedYes_ = true;
+                markDirty();
+                return true;
+
+            case InputEvent::Right:
+                selectedYes_ = false;
                 markDirty();
                 return true;
 
             case InputEvent::Enter:
                 if (onResult_)
                     onResult_(selectedYes_, userData_);
-                return true;
-
-            case InputEvent::Back:
-                if (onResult_)
-                    onResult_(false, userData_);
                 return true;
 
             default:

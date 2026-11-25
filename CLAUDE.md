@@ -23,7 +23,7 @@ All code lives in namespace `ui::`. PixelType is fixed to `uint8_t`.
 - **`link_error.hpp`** — pure `LinkErrorPolicy`: maps NoLink / Timeout / Nak (+ peer alive, STOP flag, 10 s window) to ConnLost / NoResponse / Error, the error screen of item 17 on both devices (host-tested).
 - **`paragraph_screen.hpp`** — Multi-line `const char*` text display with dismiss callback; `setTitle()` adds a title bar (5 lines still fit under it).
 - **`number_screen.hpp`** — Numeric value entry. Supports rotary (Up/Down ±step) and direct digit input (Digit0-9). Enter confirms, Back cancels.
-- **`confirm_screen.hpp`** — Yes/No dialog. Up/Down toggles, Enter confirms.
+- **`confirm_screen.hpp`** — Yes/No dialog (Ano left, Ne right). Up/Down toggles, Left and Back select Ano, Right selects Ne (also how callers preselect Ne), only Enter answers; Back does not close it.
 - **`progress.hpp`** — `drawProgress()`: title, bordered bar with fill and hint on a cleared framebuffer; exports `kProgressBarY`/`kProgressBarH` (the bootloaders derive their bar-only redraw rows from them). Depends on `lib/gfx` only because the bootloaders link it.
 - **`progress_screen.hpp`** — `ProgressScreen`: progress bar screen (shutdown, firmware update), ignores input. `setPercent()`, `setHint()`; `setHint()` compares **pointers**, so hints must be string literals (or otherwise stable pointers).
 - **`navigator.hpp`** — Fixed-size screen stack (depth 8). `push()`/`pop()`/`reset()`, `handleInput()`, `render()`, `tickScroll()`. Auto-pops on unhandled Back.
